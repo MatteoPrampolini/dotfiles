@@ -9,9 +9,9 @@
 (load! "prampo_config/misc.el")
 (when IS-WINDOWS
   (load! "prampo_config/windows.el")
-  (load! "prampo_config/dev/msys2"))
-
-;this should be loaded AFTER mysys2
+  (load! "prampo_config/dev/msys2.el"))
+(load! "prampo_config/dev/elisp.el")
+;; this should be loaded AFTER mysys2
 (load! "prampo_config/mail.el")
 ;;if PC at work
 (when (string-equal (system-name) "HP-Matteo")

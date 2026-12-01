@@ -72,5 +72,9 @@
 ;(package! darkroom) ; alt ad olivetti, da provare
 ;;oauth2 for gmail
 (package! auth-source-xoauth2-plugin)
-;strumetni per clipboard
+;strumenti per clipboard
 (package! ox-clip)
+;;libreria per gestione file
+(package! f)
+;;hightlight in elips-mode per le librerie esterne
+(package! highlight-defined)
