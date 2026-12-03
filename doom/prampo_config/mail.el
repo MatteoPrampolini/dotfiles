@@ -4,7 +4,8 @@
   :config
   (auth-source-xoauth2-plugin-mode 1))
 
-(setq auth-sources '("~/.authinfo.json")
+(setq auth-sources '("~/.authinfo.gpg"
+                     "~/.authinfo.json")
       gnus-select-method
       '(nnimap "Gmail"
                (nnimap-address "imap.gmail.com")
