@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: readfile
+# key: readfile
+# uuid: readfile
+# type: command
+# --
+(progn
+  (save-excursion
+    (goto-char (point-min))
+    (dolist (line '("#include <stdio.h>"
+                    "#define FS_IMPLEMENTATION"
+                    "#include \"fs.h\""
+                    "#define CORD_IMPLEMENTATION"
+                    "#include \"cord.h\""))
+      (unless (save-excursion
+                (goto-char (point-min))
+                (search-forward line nil t))
+        (insert line "\n"))))
+  (yas-expand-snippet
+   "// 1. Parse input
+void *binData = NULL;
+size_t size = 0;
+if (fs_read_file(\"${1:input.txt}\", &binData, &size) != FS_ERROR_NONE) return 1;
+
+cordString inputString = cord_new_string_len(binData, size);
+cord_remove_char(&inputString, '\\r');
+cord_remove_char(&inputString, '\\n');
+
+$0
+
+FS_FREE(binData);
+cord_free_string(&inputString);"))

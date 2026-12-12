@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: for2
+# key: for2
+# uuid: for2
+# --
+for (${1:size_t} ${2:col} = 0; $2 < ${3:height}; $2++) {
+    for ($1 ${4:row} = 0; $4 < ${5:width}; $4++) {
+        $0
+    }
+}

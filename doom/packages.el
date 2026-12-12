@@ -78,3 +78,4 @@
 (package! f)
 ;;hightlight in elips-mode per le librerie esterne
 (package! highlight-defined)
+(package! qrencode)

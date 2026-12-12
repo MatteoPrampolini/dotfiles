@@ -16,3 +16,5 @@
         (replace-match "" t t))))
   (set-buffer-file-coding-system 'utf-8-unix)
   (message "Carriage returns removed."))
+;; yasnippet ha prio su curfu per i tab
+(setq +corfu-want-tab-prefer-expand-snippets t)

@@ -65,6 +65,16 @@ $links = @(
         Path   = "$env:APPDATA\leopardwm\config\config.toml"
         Target = "$dotfiles\leopardwm\config.toml"
     }
+
+    @{
+        Path   = "$env:APPDATA\leopardwm\config\config.toml"
+        Target = "$dotfiles\leopardwm\config.toml"
+    }
+
+    @{
+    Path   = "$HOME\.gdbinit"
+    Target = "$dotfiles\.gdbinit"
+}
 )
 
 if ($DryRun) {
