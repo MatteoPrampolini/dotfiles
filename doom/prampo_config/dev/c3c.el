@@ -24,3 +24,23 @@
 (after! projectile
   (add-to-list 'projectile-project-root-files-bottom-up
                "project.json"))
+
+(set-file-template! "\\.c3\\'"
+  :trigger
+  (lambda ()
+    (let* ((name (file-name-base buffer-file-name))
+           (module (replace-regexp-in-string "-" "_" (downcase name))))
+      (insert (format "module %s;\n\n" module)))))
+
+(after! eglot
+  (defun prampo/c3-find-buffer (server path)
+    (cl-find-if
+     (lambda (buf)
+       (with-current-buffer buf
+         (and (eq major-mode 'c3-ts-mode)
+              buffer-file-name
+              (file-equal-p path buffer-file-name))))
+     (eglot--managed-buffers server)))
+
+  (advice-add 'eglot--find-buffer-visiting
+              :after-until #'prampo/c3-find-buffer))

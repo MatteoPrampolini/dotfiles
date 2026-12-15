@@ -21,3 +21,24 @@
 ;; disable whitespace mode
 (remove-hook 'after-change-major-mode-hook
              #'+whitespace-highlight-incorrect-indentation-h)
+
+(require 'face-remap)
+
+(defvar-local my/square-font-cookie nil)
+
+
+;; requires https://github.com/RandomMaerks/Trmnl-Cubic
+(defun my/toggle-square-font ()
+  (interactive)
+  (if my/square-font-cookie
+      (progn
+        (face-remap-remove-relative my/square-font-cookie)
+        (setq my/square-font-cookie nil))
+    (setq my/square-font-cookie
+          (face-remap-add-relative 'default
+                                   :family "Trmnl Cubic"
+                                   :height 120))))
+
+(map! :leader
+      :desc "Toggle square font"
+      "t Q" #'my/toggle-square-font)
