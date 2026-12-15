@@ -99,3 +99,9 @@
 
     (message "Header synchronized: %d prototypes"
              (length prototypes))))
+;; foldable comments like // 1. init
+(add-hook 'c-mode-hook
+          (lambda ()
+            (setq-local outline-regexp "[ \t]*// [0-9]+\\.")
+            (setq-local outline-level (lambda () 1))
+            (outline-minor-mode 1)))

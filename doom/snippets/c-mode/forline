@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: forline
+# key: forline
+# uuid: forline
+# --
+for (char *line = strtok(${1:inputString}, "${2:\r\n}"); line;
+     line = strtok(NULL, "$2")) {
+    $0
+}

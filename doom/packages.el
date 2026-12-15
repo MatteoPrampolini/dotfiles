@@ -79,3 +79,5 @@
 ;;hightlight in elips-mode per le librerie esterne
 (package! highlight-defined)
 (package! qrencode)
+(package! c3-ts-mode
+  :recipe (:host github :repo "c3lang/c3-ts-mode"))
