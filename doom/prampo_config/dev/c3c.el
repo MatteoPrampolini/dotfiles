@@ -13,3 +13,14 @@
   :config
   (setq c3-ts-mode-indent-offset 4
         treesit-font-lock-level 4))
+
+(after! eglot
+  (add-to-list 'eglot-server-programs
+               '(c3-ts-mode . ("c3ls" "--stdio"))))
+
+(add-hook 'c3-ts-mode-hook #'eglot-ensure)
+(after! project
+  (add-to-list 'project-vc-extra-root-markers "project.json"))
+(after! projectile
+  (add-to-list 'projectile-project-root-files-bottom-up
+               "project.json"))

@@ -18,3 +18,6 @@
   (message "Carriage returns removed."))
 ;; yasnippet ha prio su curfu per i tab
 (setq +corfu-want-tab-prefer-expand-snippets t)
+;; disable whitespace mode
+(remove-hook 'after-change-major-mode-hook
+             #'+whitespace-highlight-incorrect-indentation-h)
