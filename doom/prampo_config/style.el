@@ -49,6 +49,26 @@
   "Daily quote face."
   :group '+dashboard)
 
+(defun my/daily-pick (items salt)
+  (when items
+    (let* ((hash (secure-hash 'sha1 (concat (format-time-string "%F") salt)))
+           (index (mod (string-to-number (substring hash 0 8) 16)
+                       (length items))))
+      (nth index items))))
+
+(defun my/daily-cookie ()
+  (let* ((dir (expand-file-name "assets/cookies/" doom-user-dir))
+         (files (when (file-directory-p dir)
+                  (seq-filter #'file-regular-p
+                              (directory-files dir t "^[^.]"))))
+         (file (my/daily-pick files "file")))
+    (when file
+      (with-temp-buffer
+        (insert-file-contents file)
+        (my/daily-pick
+         (split-string (buffer-string) "^%+$" t "[ \t\n\r]+")
+         "quote")))))
+
 (defun my/dashboard-cookie ()
   (when-let* ((quote (my/daily-cookie)))
     (let ((icon (nerd-icons-mdicon "nf-md-cookie"
