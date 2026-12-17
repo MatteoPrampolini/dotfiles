@@ -10,7 +10,7 @@
   (load! "prampo_config/windows.el")
   (load! "prampo_config/dev/msys2.el"))
 (load! "prampo_config/dev/elisp.el")
-;; this should be loaded AFTER mysys2
+;; this should be loaded AFTER msys2
 (load! "prampo_config/mail.el")
 (load! "prampo_config/dev/c.el")
 (load! "prampo_config/dev/c3c.el")

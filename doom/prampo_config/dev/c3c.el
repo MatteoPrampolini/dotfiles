@@ -1,4 +1,4 @@
-;;; ../dotfiles/doom/prampo_config/dev/c3c.el -*- lexical-binding: t; -*-
+;;; c3c.el -*- lexical-binding: t; -*-
 
 (require 'treesit)
 
@@ -15,12 +15,21 @@
         treesit-font-lock-level 4))
 
 (after! eglot
-  (add-to-list 'eglot-server-programs
-               '(c3-ts-mode . ("c3ls" "--stdio"))))
+  (add-to-list
+   'eglot-server-programs
+   (cons '(c3-ts-mode :language-id "c3")
+         (if IS-WINDOWS
+             '("C:/tools/msys64/ucrt64/bin/c3ls.exe"
+               "--stdio"
+               "--compiler-path" "C:/tools/msys64/ucrt64/bin/c3c.exe"
+               "--stdlib-path" "C:/tools/msys64/ucrt64/lib/c3/std")
+           '("c3ls" "--stdio")))))
 
 (add-hook 'c3-ts-mode-hook #'eglot-ensure)
+
 (after! project
   (add-to-list 'project-vc-extra-root-markers "project.json"))
+
 (after! projectile
   (add-to-list 'projectile-project-root-files-bottom-up
                "project.json"))

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Foreach line
+# uuid: foreachline
+# key: foreachline
+# condition: t
+# --
+foreach (${1:line} : ${2:input}.trim().tsplit("\\r\\n")) {
+    $0
+}

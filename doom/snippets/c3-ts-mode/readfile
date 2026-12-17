@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Read file
+# uuid: readfile
+# key: readfile
+# condition: t
+# --
+String input = (String)file::load(mem, "resources/${1:input}.txt")!!;
+defer input.free(mem);
+$0

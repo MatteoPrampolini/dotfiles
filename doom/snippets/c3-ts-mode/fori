@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: For loop
+# uuid: fori
+# key: fori
+# condition: t
+# --
+for (${1:sz} ${2:i} = ${3:0}; $2 < ${4:len}; $2++) {
+    $0
+}
