@@ -42,3 +42,10 @@
 (map! :leader
       :desc "Toggle square font"
       "t Q" #'my/toggle-square-font)
+
+(defun my/open-github ()
+  (interactive)
+  (browse-url "https://github.com/MatteoPrampolini?tab=repositories"))
+
+(map! :leader
+      :desc "Open my GitHub" "o g" #'my/open-github)

@@ -1,23 +1,6 @@
 ;;; ../dotfiles/doom/prampo_config/work.el -*- lexical-binding: t; -*-
 
 (require 'json)
-(require 'org-id)
-(require 'rx)
-(require 'subr-x)
-(require 'seq)
-(require 'url)
-(require 'url-cookie)
-(require 'url-http)
-(require 'auth-source)
-
-(defconst prampo/portale-url
-  "https://ops.mutinanet.it")
-
-(defconst prampo/portale-username
-  "matteo.prampolini@mutinanet.it")
-;;; ../dotfiles/doom/prampo_config/work.el -*- lexical-binding: t; -*-
-
-(require 'json)
 (require 'org)
 (require 'org-id)
 (require 'rx)
